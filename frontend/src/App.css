@@ -1,0 +1,1225 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f5f7fb;
+  color: #111827;
+}
+
+/* =========================
+   LOGOWANIE / REJESTRACJA
+========================= */
+
+.authPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #071b3a, #0b2447);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.authCard {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  padding: 34px;
+  color: white;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
+}
+
+.authLogo {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.authCard h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+
+.authSubtitle {
+  margin: 0 0 22px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.authTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.authTabs button {
+  border: none;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.authTabs button.active {
+  background: white;
+  color: #07325d;
+}
+
+.authMessage {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e0f2fe;
+  font-size: 14px;
+}
+
+.authCard form {
+  display: flex;
+  flex-direction: column;
+}
+
+.authCard label {
+  font-size: 14px;
+  margin-bottom: 7px;
+  color: #e5e7eb;
+}
+
+.authCard input {
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  color: white;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.authCard input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.primaryBtn {
+  border: none;
+  border-radius: 14px;
+  background: white;
+  color: #07325d;
+  padding: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* =========================
+   GŁÓWNY UKŁAD APLIKACJI
+========================= */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #071b3a, #0b2447);
+  color: white;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+}
+
+.logoBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.logoIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.logoBox h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.logoBox p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav a {
+  padding: 13px 14px;
+  border-radius: 12px;
+  color: #dbeafe;
+  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: rgba(96, 165, 250, 0.22);
+  color: white;
+}
+
+.userBox {
+  margin-top: auto;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.userBox p {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.userBox strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.userBox span {
+  display: inline-block;
+  background: #2563eb;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.userBox button {
+  width: 100%;
+  border: none;
+  background: #ef4444;
+  color: white;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.main {
+  flex: 1;
+  padding: 32px;
+  min-width: 0;
+}
+
+/* =========================
+   NAGŁÓWEK I FILTRY
+========================= */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+  gap: 18px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.topbar p {
+  margin: 6px 0 0;
+  color: #6b7280;
+}
+
+.topbar button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.topbar button:hover {
+  background: #1d4ed8;
+}
+
+.filters {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: 1fr 220px 220px;
+  gap: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.filters input,
+.filters select {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  background: white;
+  outline: none;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================
+   FILTR WYPOSAŻENIA
+========================= */
+
+.equipmentFilter {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.equipmentFilter h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.equipmentOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checkboxItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #374151;
+}
+
+.checkboxItem input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkboxItem:has(input:checked) {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+/* =========================
+   FORMULARZ DODAWANIA SALI
+========================= */
+
+.roomFormCard {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 22px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+.roomFormHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  gap: 18px;
+}
+
+.roomFormHeader h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.roomFormHeader p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.closeFormBtn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.closeFormBtn:hover {
+  background: #e5e7eb;
+}
+
+.roomFormGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.roomFormGrid input,
+.roomFormGrid select {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 14px;
+  background: white;
+  color: #111827;
+  outline: none;
+}
+
+.roomFormGrid input:focus,
+.roomFormGrid select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.roomFormActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancelBtn,
+.saveRoomBtn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.saveRoomBtn {
+  background: #2563eb;
+  color: white;
+}
+
+.cancelBtn:hover {
+  background: #e5e7eb;
+}
+
+.saveRoomBtn:hover {
+  background: #1d4ed8;
+}
+
+/* =========================
+   KARTY SAL
+========================= */
+
+.roomsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.roomCard {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+  border: 1px solid #eef2f7;
+}
+
+.roomImage {
+  height: 140px;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roomImage span {
+  background: #1d4ed8;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.roomContent {
+  padding: 18px;
+}
+
+.roomHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.roomHeader h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.status {
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.roomContent p {
+  margin: 7px 0;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.equipment {
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  text-align: center;
+  color: #6b7280;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================
+   RESPONSYWNOŚĆ
+========================= */
+
+@media (max-width: 1200px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .roomFormGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .roomsGrid {
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    position: static;
+  }
+
+  .userBox {
+    margin-top: 24px;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .roomFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .roomsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.roomFormMessage {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.successMessage {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.errorMessage {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.pageMessage {
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.roomAdminActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eef2f7;
+}
+
+.deleteRoomBtn {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #dc2626;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.deleteRoomBtn:hover {
+  background: #fee2e2;
+}
+
+.roomAdminActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eef2f7;
+}
+
+.editRoomBtn {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editRoomBtn:hover {
+  background: #dbeafe;
+}
+
+.deleteRoomBtn {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #dc2626;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.deleteRoomBtn:hover {
+  background: #fee2e2;
+}
+
+.reservationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reservationCard {
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1.4fr 2fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.reservationMain {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.reservationIcon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #dbeafe;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.reservationMain h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.reservationMain p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.reservationInfo {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.reservationInfo span {
+  display: block;
+  color: #6b7280;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.reservationInfo strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+}
+
+.reservationBadge {
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px !important;
+}
+
+.reservationBadge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.reservationBadge.cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.reservationActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cancelReservationBtn {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #dc2626;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cancelReservationBtn:hover {
+  background: #fee2e2;
+}
+
+.actionUnavailable {
+  color: #9ca3af;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .reservationCard {
+    grid-template-columns: 1fr;
+  }
+
+  .reservationInfo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reservationActions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .reservationInfo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reserveRoomBtn {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reserveRoomBtn:hover {
+  background: #dcfce7;
+}
+
+.reservationFormGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.formField label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.formField input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 14px;
+  color: #111827;
+  background: white;
+  outline: none;
+}
+
+.formField input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+@media (max-width: 1200px) {
+  .reservationFormGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .reservationFormGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calendarTopActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calendarTopActions button,
+.calendarTopActions input {
+  border: none;
+  background: white;
+  color: #111827;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.calendarTopActions button {
+  cursor: pointer;
+}
+
+.calendarTopActions button:hover {
+  background: #f3f4f6;
+}
+
+.calendarCard {
+  background: white;
+  border-radius: 22px;
+  padding: 20px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+.calendarWeekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.calendarWeekdays div {
+  text-align: center;
+  font-weight: 800;
+  color: #475569;
+  font-size: 13px;
+  padding: 10px 0;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.calendarDay {
+  min-height: 145px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.emptyDay {
+  background: transparent;
+  border: 1px dashed transparent;
+}
+
+.todayDay {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.calendarDayHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.calendarDayHeader span {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #111827;
+}
+
+.todayDay .calendarDayHeader span {
+  background: #2563eb;
+  color: white;
+}
+
+.calendarDayHeader strong {
+  font-size: 11px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 4px 7px;
+  border-radius: 999px;
+}
+
+.calendarEvents {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noCalendarEvents {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.calendarEvent {
+  background: white;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 7px 8px;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
+}
+
+.calendarEvent strong {
+  display: block;
+  color: #1d4ed8;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.calendarEvent span {
+  display: block;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.moreCalendarEvents {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .calendarGrid,
+  .calendarWeekdays {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .calendarWeekdays {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .calendarTopActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .calendarTopActions button,
+  .calendarTopActions input {
+    width: 100%;
+  }
+
+  .calendarGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calendarEvent small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.calendarFilters {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.calendarFilters select {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  background: white;
+  color: #111827;
+  outline: none;
+}
+
+.calendarFilters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.calendarEquipmentFilter {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.calendarEquipmentFilter h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.calendarEvent small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  .calendarFilters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reportCard {
+  background: white;
+  border-radius: 22px;
+  padding: 20px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+.reportSummary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.reportSummary div {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.reportSummary span {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.reportSummary strong {
+  font-size: 26px;
+  color: #111827;
+}
+
+.reportTableWrapper {
+  overflow-x: auto;
+}
+
+.reportTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.reportTable th,
+.reportTable td {
+  text-align: left;
+  padding: 13px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.reportTable th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.reportTable td {
+  color: #111827;
+}
+
+.reportTable tr:hover td {
+  background: #f9fafb;
+}
+
+@media (max-width: 900px) {
+  .reportSummary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .reportSummary {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reportActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.reportActions button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reportActions button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .reportActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.reservationBadge.finished {
+  background: #e5e7eb;
+  color: #374151;
+}

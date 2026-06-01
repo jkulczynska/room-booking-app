@@ -8,13 +8,42 @@ datasource db {
 }
 
 model Room {
-  id          Int    @id @default(autoincrement())
-  name        String
-  roomNumber  String
-  building    String
-  floor       Int
-  capacity    Int
-  type        String
-  equipment   String
-  status      String
+  id           Int           @id @default(autoincrement())
+  name         String
+  roomNumber   String
+  building     String
+  floor        Int
+  capacity     Int
+  type         String
+  equipment    String
+  status       String
+  maxReservationHours Int    @default(4)
+
+  reservations Reservation[]
+}
+
+model Reservation {
+  id        Int      @id @default(autoincrement())
+  title     String
+  startTime DateTime
+  endTime   DateTime
+  status    String
+    reminderSent Boolean  @default(false)
+
+  roomId    Int
+  room      Room     @relation(fields: [roomId], references: [id])
+
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id])
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         String        @default("USER")
+  createdAt    DateTime      @default(now())
+
+  reservations Reservation[]
 }
