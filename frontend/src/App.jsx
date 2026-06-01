@@ -3,7 +3,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import './App.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API_URL = import.meta.env.VITE_API_URL || 'https://room-booking-app-0qo5.onrender.com';
 
 const emptyRoomForm = {
   name: '',
@@ -121,7 +121,7 @@ function App() {
 
     const loadRooms = async () => {
       try {
-        const response = await fetch('http://localhost:3000/api/rooms');
+        const response = await fetch(`${API_URL}/api/rooms`);
 
         if (!response.ok) {
           throw new Error('Nie udało się pobrać sal.');
@@ -146,7 +146,7 @@ function App() {
 
   const refreshRooms = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/rooms');
+      const response = await fetch(`${API_URL}/api/rooms`);
 
       if (!response.ok) {
         throw new Error('Nie udało się pobrać sal.');
@@ -165,7 +165,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:3000/api/my-reservations',
+        `${API_URL}/api/my-reservations`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -197,7 +197,7 @@ function App() {
 
   try {
     const response = await fetch(
-      'http://localhost:3000/api/reports/rooms-usage',
+      `${API_URL}/api/reports/rooms-usage`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -350,7 +350,7 @@ const exportRoomUsageReportToPdf = () => {
     setCalendarError('');
 
     try {
-      const response = await fetch('http://localhost:3000/api/reservations');
+      const response = await fetch(`${API_URL}/api/reservations`);
 
       const data = await response.json();
 
@@ -501,7 +501,7 @@ const openReportsView = async () => {
     }
 
     try {
-      const response = await fetch('http://localhost:3000/api/auth/login', {
+      const response = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -554,7 +554,7 @@ const openReportsView = async () => {
     }
 
     try {
-      const response = await fetch('http://localhost:3000/api/auth/register', {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -696,7 +696,7 @@ const openReportsView = async () => {
       }
 
       const response = await fetch(
-        `http://localhost:3000/api/rooms/available/search?${params.toString()}`
+        `${API_URL}/api/rooms/available/search?${params.toString()}`
       );
 
       const data = await response.json();
@@ -809,8 +809,8 @@ const openReportsView = async () => {
 
     const isEditing = editingRoomId !== null;
     const url = isEditing
-      ? `http://localhost:3000/api/rooms/${editingRoomId}`
-      : 'http://localhost:3000/api/rooms';
+      ? `${API_URL}/api/rooms/${editingRoomId}`
+      : `${API_URL}/api/rooms`;
 
     const method = isEditing ? 'PUT' : 'POST';
 
@@ -868,7 +868,7 @@ const openReportsView = async () => {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/rooms/${room.id}`,
+        `${API_URL}/api/rooms/${room.id}`,
         {
           method: 'DELETE',
           headers: {
@@ -997,7 +997,7 @@ const openReportsView = async () => {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/my-reservations/${reservation.id}/cancel`,
+        `${API_URL}/api/my-reservations/${reservation.id}/cancel`,
         {
           method: 'PATCH',
           headers: {
