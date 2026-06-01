@@ -1140,7 +1140,354 @@ app.get('/api/reports/rooms-usage', verifyToken, requireAdmin, async (req, res) 
   }
 });
 
+// Tymczasowy endpoint do uzupełnienia bazy online danymi startowymi
+app.get('/api/seed-online/julka-secret-2026', async (req, res) => {
+  try {
+    const roomsData = [
+      {
+        roomNumber: 'P-21',
+        name: 'Sala ćwiczeniowa P-21',
+        building: 'P',
+        floor: 2,
+        capacity: 30,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Projektor, Tablica',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-22',
+        name: 'Sala ćwiczeniowa P-22',
+        building: 'P',
+        floor: 2,
+        capacity: 30,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Projektor, Tablica',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-23',
+        name: 'Sala ćwiczeniowa P-23',
+        building: 'P',
+        floor: 2,
+        capacity: 20,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Tablica',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-32',
+        name: 'Sala ćwiczeniowa P-32',
+        building: 'P',
+        floor: 3,
+        capacity: 30,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Projektor, Tablica',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-33',
+        name: 'Sala ćwiczeniowa P-33',
+        building: 'P',
+        floor: 3,
+        capacity: 30,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Projektor, Tablica',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-34',
+        name: 'Sala ćwiczeniowa P-34',
+        building: 'P',
+        floor: 3,
+        capacity: 20,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Tablica',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-41',
+        name: 'Sala ćwiczeniowa P-41',
+        building: 'P',
+        floor: 4,
+        capacity: 30,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Projektor, Tablica, Komputery',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-42',
+        name: 'Sala ćwiczeniowa P-42',
+        building: 'P',
+        floor: 4,
+        capacity: 30,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Projektor, Tablica, Komputery',
+        status: 'Wolna',
+        maxReservationHours: 4
+      },
+      {
+        roomNumber: 'P-43',
+        name: 'Sala ćwiczeniowa P-43',
+        building: 'P',
+        floor: 4,
+        capacity: 20,
+        type: 'Sala ćwiczeniowa',
+        equipment: 'Tablica, Komputery',
+        status: 'Wolna',
+        maxReservationHours: 4
+      }
+    ];
+
+    const fullDayClasses = [
+      {
+        title: 'Wprowadzenie do metod numerycznych',
+        start: '09:45',
+        end: '11:15'
+      },
+      {
+        title: 'Programowanie funkcyjne',
+        start: '11:30',
+        end: '13:00'
+      },
+      {
+        title: 'Programowanie i komunikacja serwerów aplikacyjnych',
+        start: '13:30',
+        end: '15:00'
+      },
+      {
+        title: 'Języki i paradygmaty programowania',
+        start: '15:15',
+        end: '16:45'
+      },
+      {
+        title: 'Sieci komputerowe',
+        start: '17:00',
+        end: '18:30'
+      },
+      {
+        title: 'Bazy danych',
+        start: '18:45',
+        end: '20:15'
+      }
+    ];
+
+    const fullDays = [
+      '2026-02-28',
+      '2026-03-28',
+      '2026-05-09',
+      '2026-06-06'
+    ];
+
+    const shortDays = [
+      '2026-03-14',
+      '2026-04-18',
+      '2026-05-23'
+    ];
+
+    const shortDayClasses = fullDayClasses.filter(
+      (item) => item.title !== 'Wprowadzenie do metod numerycznych'
+    );
+
+    const createDateTime = (date, time) => {
+      return new Date(`${date}T${time}:00`);
+    };
+
+    const createOrUpdateUser = async ({ name, email, password, role }) => {
+      const passwordHash = await bcrypt.hash(password, 10);
+
+      const existingUser = await prisma.user.findUnique({
+        where: {
+          email
+        }
+      });
+
+      if (existingUser) {
+        return prisma.user.update({
+          where: {
+            id: existingUser.id
+          },
+          data: {
+            name,
+            passwordHash,
+            role
+          }
+        });
+      }
+
+      return prisma.user.create({
+        data: {
+          name,
+          email,
+          passwordHash,
+          role
+        }
+      });
+    };
+
+    const createOrUpdateRoom = async (roomData) => {
+      const existingRoom = await prisma.room.findFirst({
+        where: {
+          roomNumber: roomData.roomNumber
+        }
+      });
+
+      if (existingRoom) {
+        return prisma.room.update({
+          where: {
+            id: existingRoom.id
+          },
+          data: roomData
+        });
+      }
+
+      return prisma.room.create({
+        data: roomData
+      });
+    };
+
+    const createReservationIfNotExists = async ({
+      title,
+      startTime,
+      endTime,
+      status,
+      roomId,
+      userId
+    }) => {
+      const existingReservation = await prisma.reservation.findFirst({
+        where: {
+          title,
+          startTime,
+          endTime,
+          roomId
+        }
+      });
+
+      if (existingReservation) {
+        return existingReservation;
+      }
+
+      return prisma.reservation.create({
+        data: {
+          title,
+          startTime,
+          endTime,
+          status,
+          roomId,
+          userId,
+          reminderSent: false
+        }
+      });
+    };
+
+    const admin = await createOrUpdateUser({
+      name: 'Opiekun Sal',
+      email: 'admin',
+      password: 'admin123',
+      role: 'ADMIN'
+    });
+
+    const testUser = await createOrUpdateUser({
+      name: 'Alicja Bugajska',
+      email: 'alicja@test.pl',
+      password: 'test123',
+      role: 'USER'
+    });
+
+    const rooms = {};
+
+    for (const roomData of roomsData) {
+      const room = await createOrUpdateRoom(roomData);
+      rooms[room.roomNumber] = room;
+    }
+
+    await createReservationIfNotExists({
+      title: 'Test rezerwacji użytkownika',
+      startTime: createDateTime('2026-05-28', '14:00'),
+      endTime: createDateTime('2026-05-28', '16:00'),
+      status: 'Anulowana',
+      roomId: rooms['P-22'].id,
+      userId: testUser.id
+    });
+
+    await createReservationIfNotExists({
+      title: 'Spotkanie projektowe',
+      startTime: createDateTime('2026-05-31', '16:06'),
+      endTime: createDateTime('2026-05-31', '18:06'),
+      status: 'Aktywna',
+      roomId: rooms['P-21'].id,
+      userId: testUser.id
+    });
+
+    await createReservationIfNotExists({
+      title: 'Prezentacja projektu',
+      startTime: createDateTime('2026-06-03', '10:00'),
+      endTime: createDateTime('2026-06-03', '12:00'),
+      status: 'Aktywna',
+      roomId: rooms['P-23'].id,
+      userId: testUser.id
+    });
+
+    for (const date of fullDays) {
+      for (const classItem of fullDayClasses) {
+        await createReservationIfNotExists({
+          title: `Plan zajęć — ${classItem.title}`,
+          startTime: createDateTime(date, classItem.start),
+          endTime: createDateTime(date, classItem.end),
+          status: 'Aktywna',
+          roomId: rooms['P-42'].id,
+          userId: admin.id
+        });
+      }
+    }
+
+    for (const date of shortDays) {
+      for (const classItem of shortDayClasses) {
+        await createReservationIfNotExists({
+          title: `Plan zajęć — ${classItem.title}`,
+          startTime: createDateTime(date, classItem.start),
+          endTime: createDateTime(date, classItem.end),
+          status: 'Aktywna',
+          roomId: rooms['P-42'].id,
+          userId: admin.id
+        });
+      }
+    }
+
+    res.json({
+      message: 'Baza online została uzupełniona danymi startowymi.',
+      accounts: {
+        admin: {
+          login: 'admin',
+          password: 'admin123'
+        },
+        user: {
+          login: 'alicja@test.pl',
+          password: 'test123'
+        }
+      },
+      roomsCount: roomsData.length,
+      note: 'Endpoint seedujący jest tymczasowy. Po seedowaniu warto go usunąć.'
+    });
+  } catch (error) {
+    console.error('Błąd seedowania online:', error);
+
+    res.status(500).json({
+      error: 'Błąd seedowania bazy online',
+      details: error.message
+    });
+  }
+});
+
 const PORT = process.env.PORT || 3000;
+
+
 
 app.listen(PORT, () => {
   console.log(`Server działa na http://localhost:${PORT}`);
