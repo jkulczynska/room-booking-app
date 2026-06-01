@@ -57,6 +57,7 @@ function App() {
   const [selectedReservationRoom, setSelectedReservationRoom] = useState(null);
   const [reservationForm, setReservationForm] = useState(emptyReservationForm);
   const [reservationFormError, setReservationFormError] = useState('');
+  const [reservationSaving, setReservationSaving] = useState(false);
 
   const [reservations, setReservations] = useState([]);
   const [reservationsLoading, setReservationsLoading] = useState(false);
@@ -120,7 +121,7 @@ function App() {
 
     const loadRooms = async () => {
       try {
-        const response = await fetch(`${API_URL}/api/rooms`);
+        const response = await fetch('http://localhost:3000/api/rooms');
 
         if (!response.ok) {
           throw new Error('Nie udało się pobrać sal.');
@@ -145,7 +146,7 @@ function App() {
 
   const refreshRooms = async () => {
     try {
-      const response = await fetch(`${API_URL}/api/rooms`);
+      const response = await fetch('http://localhost:3000/api/rooms');
 
       if (!response.ok) {
         throw new Error('Nie udało się pobrać sal.');
@@ -164,7 +165,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `${API_URL}/api/my-reservations`,
+        'http://localhost:3000/api/my-reservations',
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -196,7 +197,7 @@ function App() {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/reports/rooms-usage`,
+      'http://localhost:3000/api/reports/rooms-usage',
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -349,7 +350,7 @@ const exportRoomUsageReportToPdf = () => {
     setCalendarError('');
 
     try {
-      const response = await fetch(`${API_URL}/api/reservations`);
+      const response = await fetch('http://localhost:3000/api/reservations');
 
       const data = await response.json();
 
@@ -384,6 +385,7 @@ const exportRoomUsageReportToPdf = () => {
     setSelectedReservationRoom(null);
     setReservationForm(emptyReservationForm);
     setReservationFormError('');
+    setReservationSaving(false);
   };
 
   const openRoomsView = () => {
@@ -499,7 +501,7 @@ const openReportsView = async () => {
     }
 
     try {
-      const response = await fetch(`${API_URL}/api/auth/login`, {
+      const response = await fetch('http://localhost:3000/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -552,7 +554,7 @@ const openReportsView = async () => {
     }
 
     try {
-      const response = await fetch(`${API_URL}/api/auth/register`, {
+      const response = await fetch('http://localhost:3000/api/auth/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -694,7 +696,7 @@ const openReportsView = async () => {
       }
 
       const response = await fetch(
-        `${API_URL}/api/rooms/available/search?${params.toString()}`
+        `http://localhost:3000/api/rooms/available/search?${params.toString()}`
       );
 
       const data = await response.json();
@@ -807,8 +809,8 @@ const openReportsView = async () => {
 
     const isEditing = editingRoomId !== null;
     const url = isEditing
-      ? `${API_URL}/api/rooms/${editingRoomId}`
-      : `${API_URL}/api/rooms`;
+      ? `http://localhost:3000/api/rooms/${editingRoomId}`
+      : 'http://localhost:3000/api/rooms';
 
     const method = isEditing ? 'PUT' : 'POST';
 
@@ -866,7 +868,7 @@ const openReportsView = async () => {
 
     try {
       const response = await fetch(
-        `${API_URL}/api/rooms/${room.id}`,
+        `http://localhost:3000/api/rooms/${room.id}`,
         {
           method: 'DELETE',
           headers: {
@@ -892,7 +894,19 @@ const openReportsView = async () => {
 
   const handleCreateReservation = async (e) => {
     e.preventDefault();
+
+    if (reservationSaving) {
+      return;
+    }
+
     setReservationFormError('');
+    setReservationsMessage('');
+    setReservationsError('');
+
+    if (!selectedReservationRoom) {
+      setReservationFormError('Nie wybrano sali do rezerwacji.');
+      return;
+    }
 
     if (
       !reservationForm.title ||
@@ -922,6 +936,8 @@ const openReportsView = async () => {
       setReservationFormError('Nie można utworzyć rezerwacji w przeszłości.');
       return;
     }
+
+    setReservationSaving(true);
 
     try {
       const response = await fetch(`${API_URL}/api/reservations`, {
@@ -954,9 +970,16 @@ const openReportsView = async () => {
       );
       setActiveView('reservations');
       await loadMyReservations();
+      await refreshRooms();
+
+      if (activeView === 'schedule') {
+        await loadCalendarReservations();
+      }
     } catch (error) {
       console.error(error);
       setReservationFormError('Nie udało się połączyć z backendem.');
+    } finally {
+      setReservationSaving(false);
     }
   };
 
@@ -974,7 +997,7 @@ const openReportsView = async () => {
 
     try {
       const response = await fetch(
-        `${API_URL}/api/my-reservations/${reservation.id}/cancel`,
+        `http://localhost:3000/api/my-reservations/${reservation.id}/cancel`,
         {
           method: 'PATCH',
           headers: {
@@ -1439,8 +1462,12 @@ const getReservationBadgeClass = (reservation) => {
                     Anuluj
                   </button>
 
-                  <button type="submit" className="saveRoomBtn">
-                    Potwierdź rezerwację
+                  <button
+                    type="submit"
+                    className="saveRoomBtn"
+                    disabled={reservationSaving}
+                  >
+                    {reservationSaving ? 'Zapisywanie...' : 'Potwierdź rezerwację'}
                   </button>
                 </div>
               </form>
@@ -1897,11 +1924,9 @@ const getReservationBadgeClass = (reservation) => {
                         </button>
                       ) : (
                         <span className="actionUnavailable">
-{reservation.status === 'Anulowana'
-  ? 'Rezerwacja anulowana'
-  : getReservationDisplayStatus(reservation) === 'Zrealizowana'
-    ? 'Rezerwacja zrealizowana'
-    : 'Nie można już anulować'}
+                          {reservation.status === 'Anulowana'
+                            ? 'Rezerwacja anulowana'
+                            : 'Nie można już anulować'}
                         </span>
                       )}
                     </div>
